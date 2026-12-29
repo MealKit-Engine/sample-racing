@@ -55,7 +55,7 @@ MEALKIT_STRUCT(CarLook) {
 MEALKIT_STRUCT(RoadLook) {
     MEALKIT_FIELD(f32, piece, 2.5f, "Length of one piece (m, shorter: rounder)|range=0.5..10");
     MEALKIT_FIELD(Color, asphalt, (Color::rgb(104, 104, 108)), "Asphalt");
-    MEALKIT_FIELD(Color, line, (Color::rgb(230, 230, 230)), "Lines");
+    MEALKIT_FIELD(Color, line, (Color::rgb(230, 230, 230)), "Road lines");
     MEALKIT_FIELD(Color, curb, (Color::rgb(205, 50, 45)), "Curbs (every other one, the rest have the color of the lines)");
     MEALKIT_FIELD(f32, lineWidth, 0.25f, "Width of the lines (m)");
     MEALKIT_FIELD(f32, curbWidth, 1.0f, "Width of the curbs (m)");
