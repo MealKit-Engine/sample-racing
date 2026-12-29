@@ -1,0 +1,10 @@
+# Countdown (3 s, matchflow in assets/game.compose) -> the race. The solo bot is last on the grid behind five computer drivers
+seed 7
+tick 0 parts[0].flow.phase == Countdown
+tick 0 playerCount == 1
+tick 0 slots[0].connected == true
+tick 2.9s parts[0].flow.phase == Countdown
+tick 2.9s racers[5].player == 0
+tick 2.9s racers[5].travelled == -28000
+tick 3.1s parts[0].flow.phase == Playing
+tick 6s racers[5].travelled > 20000

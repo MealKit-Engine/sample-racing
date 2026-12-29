@@ -1,0 +1,9 @@
+# A whole race: every car finishes its three laps, the places are the order they did it in, and the match goes on to the results
+seed 7
+ticks 3000
+tick 80s racers[0].laps == 3
+tick 95s parts[0].flow.phase == Results
+tick 95s racers[0].finished == 2329
+tick 99s racers[5].laps == 3
+tick 99s racers[5].place == 6
+tick 99s firstFinish == 2329

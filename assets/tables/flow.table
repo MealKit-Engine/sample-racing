@@ -1,0 +1,18 @@
+# MealKit table (FlowRow). Edit it in the editor's [Tables] panel or import a CSV there.
+@format table 1
+
+# a car on a boost pad (scene objects of kind Zone with the tag boost) gets more engine power for a moment
+row boost_pad
+when objects.trigger.enter
+from boost
+run vehicle.boost
+target Other
+amount 80
+duration 1.5
+
+# landing a jump does too: 40 percent for every second in the air
+row jump_boost
+when vehicle.landed
+run vehicle.boost
+amount 40
+duration 1.5

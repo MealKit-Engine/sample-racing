@@ -1,0 +1,6 @@
+# MealKit project: the engine repo reference sample racing (laps on a path, cars and a motorbike, computer drivers). Open this folder in the editor.
+@format project 1
+name racing
+scene scenes/circuit.scene
+game.defaultPort 27017
+game.defaultMaxPlayers 4

@@ -1,0 +1,58 @@
+# Game feel: what each game event does (editor [Feedback] panel). One block per reaction, fields from feedback::Reaction.
+@format feedback 1
+
+reaction Countdown
+  sound ui_click
+
+reaction RaceStart
+  sound ui_confirm
+  flash 0.15
+  flashSeconds 0.25
+  flashColor #FFFFFF
+
+reaction Lap.local
+  players local
+  sound ui_confirm
+
+reaction LastLap.local
+  players local
+  sound spawn
+
+reaction Finish.local
+  players local
+  sound spawn
+  flash 0.2
+  flashSeconds 0.4
+  flashColor #FFE650
+
+reaction Reset
+  sound spawn
+  effect dust
+
+reaction Land
+  strengthFrom value
+  strengthFull 1.5
+  sound bounce
+  effect dust
+
+reaction Land.local
+  players local
+  strengthFrom value
+  strengthFull 1.5
+  shake 0.2
+  shakeSeconds 0.2
+
+reaction Impact
+  strengthFrom value
+  strengthFull 18
+  sound hit
+  soundParam speed
+  effect spark
+  shake 0.12
+  shakeSeconds 0.15
+  shakeFrequency 22
+  shakeRange 10
+
+# Not a tick event: sliding tires and wheels beside the road (app/GameSession.cpp tireDust)
+reaction Dust
+  effect dust

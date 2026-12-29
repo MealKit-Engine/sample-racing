@@ -1,0 +1,2020 @@
+# MealKit scene
+@format scene 2
+
+sun -0.45 0.75 -0.35
+sunColor 1 0.94 0.82
+sky 0.34 0.46 0.72
+groundColor 0.24 0.22 0.18
+fog 0.62 0.74 0.92 0.0025
+
+entity
+id 1
+name Ground
+kind solid
+position -8 -0.5 3
+rotation 0 0 0 1
+scale 330 1 260
+color FF5C8F5A
+flags 0
+field surface dirt
+end
+
+entity
+id 2
+name Circuit
+kind path
+position 0 0.02 0
+rotation 0 0 0 1
+scale 1 1 1
+color FFFFD25A
+flags 0
+field points -60 0 -70; -15 0 -70; 35 0 -70; 78 0 -62; 100 0 -34; 88 0 -4; 58 0 4; 38 0 24; 46 0 52; 28 0 78; -8 0 80; -32 0 60; -34 0 30; -52 0 8; -82 0 14; -108 0 2; -116 0 -32; -98 0 -62
+field closed true
+field smooth true
+end
+
+entity
+id 3
+name Race
+kind Track
+position -60 2 -70
+rotation 0 0 0 1
+scale 1 1 1
+color FFFFD25A
+flags 0
+field path Circuit
+field laps 3
+field width 12.0
+end
+
+entity
+id 4
+name Match Area
+kind MatchArea
+position -8 20 3
+rotation 0 0 0 1
+scale 320 60 250
+color FF5AA0FF
+flags 0
+end
+
+entity
+id 5
+name Ramp
+kind solid
+position 11.929 0.12 -73.524
+rotation -0.0551 0.70976 0.05586 0.70006
+scale 5 0.5 8
+color FF3C9CF0
+flags 0
+field surface metal
+end
+
+entity
+id 6
+name Boost 1
+kind Zone
+position -32.102 0.6 -67.338
+rotation 0 0.69732 0 0.71676
+scale 4 1.2 4
+color FF50E6FF
+flags 0
+field tag boost
+end
+
+entity
+id 7
+name Boost 2
+kind Zone
+position 86.971 0.6 0.279
+rotation 0 -0.5083 0 0.86118
+scale 4 1.2 4
+color FF50E6FF
+flags 0
+field tag boost
+end
+
+entity
+id 8
+name Boost 3
+kind Zone
+position -10.361 0.6 75.931
+rotation 0 -0.83519 0 0.54997
+scale 4 1.2 4
+color FF50E6FF
+flags 0
+field tag boost
+end
+
+entity
+id 9
+name Boost 4
+kind Zone
+position -118.993 0.6 -20.917
+rotation 0 -0.99827 0 0.05883
+scale 4 1.2 4
+color FF50E6FF
+flags 0
+field tag boost
+end
+
+entity
+id 10
+name Tires 1
+kind solid
+position 77.703 0.5 -75.304
+rotation 0 0.56566 0 0.82464
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 11
+name Tires 2
+kind solid
+position 81.655 0.5 -73.534
+rotation 0 0.53321 0 0.84598
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 12
+name Tires 3
+kind solid
+position 85.79 0.5 -71.268
+rotation 0 0.48578 0 0.87408
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 13
+name Tires 4
+kind solid
+position 89.368 0.5 -68.919
+rotation 0 0.4533 0 0.89136
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 14
+name Tires 5
+kind solid
+position 105.625 0.5 -51.386
+rotation 0 0.27303 0 0.96201
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 15
+name Tires 6
+kind solid
+position 107.763 0.5 -47.611
+rotation 0 0.2352 0 0.97195
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 16
+name Tires 7
+kind solid
+position 109.627 0.5 -43.454
+rotation 0 0.18802 0 0.98217
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 17
+name Tires 8
+kind solid
+position 111.155 0.5 -38.767
+rotation 0 0.12466 0 0.9922
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 18
+name Tires 9
+kind solid
+position 112.055 0.5 -33.511
+rotation 0 0.04371 0 0.99904
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 19
+name Tires 10
+kind solid
+position 112.1 0.5 -28.241
+rotation 0 -0.03474 0 0.9994
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 20
+name Tires 11
+kind solid
+position 111.496 0.5 -23.454
+rotation 0 -0.09417 0 0.99556
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 21
+name Tires 12
+kind solid
+position 110.421 0.5 -19.054
+rotation 0 -0.14088 0 0.99003
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 22
+name Tires 13
+kind solid
+position 108.999 0.5 -14.939
+rotation 0 -0.18023 0 0.98362
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 23
+name Tires 14
+kind solid
+position 106.208 0.5 -8.71
+rotation 0 -0.23855 0 0.97113
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 24
+name Tires 15
+kind solid
+position 104.07 0.5 -5.016
+rotation 0 -0.27364 0 0.96183
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 25
+name Tires 16
+kind solid
+position 101.581 0.5 -1.36
+rotation 0 -0.31454 0 0.94924
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 26
+name Tires 17
+kind solid
+position 98.694 0.5 2.175
+rotation 0 -0.3604 0 0.9328
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 27
+name Tires 18
+kind solid
+position 94.659 0.5 5.951
+rotation 0 -0.44219 0 0.89692
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 28
+name Tires 19
+kind solid
+position 89.499 0.5 9.076
+rotation 0 -0.5384 0 0.84269
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 29
+name Tires 20
+kind solid
+position 84.451 0.5 10.89
+rotation 0 -0.60566 0 0.79572
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 30
+name Tires 21
+kind solid
+position 61.522 0.5 -9.783
+rotation 0 -0.62764 0 0.7785
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 31
+name Tires 22
+kind solid
+position 56.771 0.5 -8.477
+rotation 0 -0.57659 0 0.81703
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 32
+name Tires 23
+kind solid
+position 52.16 0.5 -6.466
+rotation 0 -0.51966 0 0.85437
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 33
+name Tires 24
+kind solid
+position 36.947 0.5 4.466
+rotation 0 -0.39447 0 0.91891
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 34
+name Tires 25
+kind solid
+position 33.822 0.5 7.683
+rotation 0 -0.35248 0 0.93582
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 35
+name Tires 26
+kind solid
+position 30.828 0.5 11.49
+rotation 0 -0.29552 0 0.95534
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 36
+name Tires 27
+kind solid
+position 28.15 0.5 16.142
+rotation 0 -0.21605 0 0.97638
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 37
+name Tires 28
+kind solid
+position 26.152 0.5 22.387
+rotation 0 -0.08507 0 0.99638
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 38
+name Tires 29
+kind solid
+position 26.117 0.5 29.486
+rotation 0 0.07049 0 0.99751
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 39
+name Tires 30
+kind solid
+position 27.563 0.5 35.054
+rotation 0 0.16824 0 0.98575
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 40
+name Tires 31
+kind solid
+position 55.603 0.5 38.761
+rotation 0 0.19032 0 0.98172
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 41
+name Tires 32
+kind solid
+position 57.148 0.5 43.411
+rotation 0 0.12823 0 0.99174
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 42
+name Tires 33
+kind solid
+position 58.027 0.5 49.419
+rotation 0 0.01592 0 0.99987
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 43
+name Tires 34
+kind solid
+position 57.467 0.5 55.554
+rotation 0 -0.10005 0 0.99498
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 44
+name Tires 35
+kind solid
+position 56.14 0.5 60.285
+rotation 0 -0.16279 0 0.98666
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 45
+name Tires 36
+kind solid
+position 54.553 0.5 64.409
+rotation 0 -0.20459 0 0.97885
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 46
+name Tires 37
+kind solid
+position 48.703 0.5 74.708
+rotation 0 -0.30399 0 0.95268
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 47
+name Tires 38
+kind solid
+position 46.081 0.5 78.165
+rotation 0 -0.3411 0 0.94003
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 48
+name Tires 39
+kind solid
+position 43.078 0.5 81.478
+rotation 0 -0.38274 0 0.92386
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 49
+name Tires 40
+kind solid
+position 39.58 0.5 84.595
+rotation 0 -0.43175 0 0.90199
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 50
+name Tires 41
+kind solid
+position 35.491 0.5 87.455
+rotation 0 -0.49086 0 0.87124
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 51
+name Tires 42
+kind solid
+position 30.916 0.5 89.784
+rotation 0 -0.55292 0 0.83323
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 52
+name Tires 43
+kind solid
+position 26.456 0.5 91.386
+rotation 0 -0.59877 0 0.80092
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 53
+name Tires 44
+kind solid
+position 22.244 0.5 92.481
+rotation 0 -0.63011 0 0.7765
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 54
+name Tires 45
+kind solid
+position -8.116 0.5 92.309
+rotation 0 -0.78163 0 0.62374
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 55
+name Tires 46
+kind solid
+position -12.485 0.5 91.127
+rotation 0 -0.81014 0 0.58624
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 56
+name Tires 47
+kind solid
+position -16.778 0.5 89.495
+rotation 0 -0.83831 0 0.54519
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 57
+name Tires 48
+kind solid
+position -20.774 0.5 87.48
+rotation 0 -0.86189 0 0.50709
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 58
+name Tires 49
+kind solid
+position -24.484 0.5 85.187
+rotation 0 -0.88155 0 0.47209
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 59
+name Tires 50
+kind solid
+position -35.327 0.5 75.821
+rotation 0 -0.93311 0 0.3596
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 60
+name Tires 51
+kind solid
+position -38.115 0.5 72.496
+rotation 0 -0.9465 0 0.32271
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 61
+name Tires 52
+kind solid
+position -40.695 0.5 68.839
+rotation 0 -0.96006 0 0.27979
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 62
+name Tires 53
+kind solid
+position -43.207 0.5 64.218
+rotation 0 -0.97894 0 0.20417
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 63
+name Tires 54
+kind solid
+position -44.989 0.5 58.714
+rotation 0 -0.99442 0 0.10548
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 64
+name Tires 55
+kind solid
+position -45.652 0.5 53.505
+rotation 0 -0.9996 0 0.02842
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 65
+name Tires 56
+kind solid
+position -20.902 0.5 37.381
+rotation 0 -1 0 0.00287
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 66
+name Tires 57
+kind solid
+position -21.192 0.5 32.529
+rotation 0 -0.99796 0 0.0638
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 67
+name Tires 58
+kind solid
+position -22.327 0.5 27.268
+rotation 0 -0.98923 0 0.14634
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 68
+name Tires 59
+kind solid
+position -24.045 0.5 22.73
+rotation 0 -0.97851 0 0.20621
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 69
+name Tires 60
+kind solid
+position -30.882 0.5 10.649
+rotation 0 -0.95165 0 0.3072
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 70
+name Tires 61
+kind solid
+position -33.605 0.5 7.181
+rotation 0 -0.93784 0 0.34706
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 71
+name Tires 62
+kind solid
+position -36.814 0.5 3.796
+rotation 0 -0.91818 0 0.39617
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 72
+name Tires 63
+kind solid
+position -40.698 0.5 0.585
+rotation 0 -0.88879 0 0.45831
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 73
+name Tires 64
+kind solid
+position -45.719 0.5 -2.315
+rotation 0 -0.83819 0 0.54537
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 74
+name Tires 65
+kind solid
+position -52.414 0.5 -4.183
+rotation 0 -0.7473 0 0.66448
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 75
+name Tires 66
+kind solid
+position -58.789 0.5 -4.125
+rotation 0 -0.65828 0 0.75277
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 76
+name Tires 67
+kind solid
+position -63.602 0.5 -3.161
+rotation 0 -0.60937 0 0.79289
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 77
+name Tires 68
+kind solid
+position -72.264 0.5 24.894
+rotation 0 -0.6168 0 0.78712
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 78
+name Tires 69
+kind solid
+position -77.15 0.5 25.85
+rotation 0 -0.66729 0 0.7448
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 79
+name Tires 70
+kind solid
+position -82.482 0.5 25.981
+rotation 0 -0.72512 0 0.68862
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 80
+name Tires 71
+kind solid
+position -87.167 0.5 25.4
+rotation 0 -0.76198 0 0.6476
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 81
+name Tires 72
+kind solid
+position -98.328 0.5 22.557
+rotation 0 -0.81651 0 0.57733
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 82
+name Tires 73
+kind solid
+position -102.42 0.5 20.912
+rotation 0 -0.84017 0 0.54233
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 83
+name Tires 74
+kind solid
+position -106.51 0.5 18.82
+rotation 0 -0.8662 0 0.49969
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 84
+name Tires 75
+kind solid
+position -110.544 0.5 16.169
+rotation 0 -0.89447 0 0.44712
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 85
+name Tires 76
+kind solid
+position -114.405 0.5 12.843
+rotation 0 -0.9239 0 0.38263
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 86
+name Tires 77
+kind solid
+position -117.809 0.5 8.887
+rotation 0 -0.95028 0 0.31139
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 87
+name Tires 78
+kind solid
+position -120.423 0.5 4.775
+rotation 0 -0.9676 0 0.25249
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 88
+name Tires 79
+kind solid
+position -122.375 0.5 0.802
+rotation 0 -0.97752 0 0.21082
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 89
+name Tires 80
+kind solid
+position -128.343 0.5 -26.903
+rotation 0 1 0 0.00204
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 90
+name Tires 81
+kind solid
+position -128.1 0.5 -31.374
+rotation 0 0.99889 0 0.04711
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 91
+name Tires 82
+kind solid
+position -127.425 0.5 -35.965
+rotation 0 0.99509 0 0.09896
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 92
+name Tires 83
+kind solid
+position -126.408 0.5 -40.213
+rotation 0 0.99027 0 0.13913
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 93
+name Tires 84
+kind solid
+position -114.032 0.5 -63.439
+rotation 0 0.93845 0 0.3454
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 94
+name Tires 85
+kind solid
+position -111.042 0.5 -66.622
+rotation 0 0.92373 0 0.38305
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 95
+name Tires 86
+kind solid
+position -107.551 0.5 -69.749
+rotation 0 0.90175 0 0.43226
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 96
+name Tires 87
+kind solid
+position -103.659 0.5 -72.57
+rotation 0 0.8747 0 0.48467
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 97
+name Tires 88
+kind solid
+position -99.498 0.5 -74.895
+rotation 0 0.84568 0 0.53369
+scale 1 1 4
+color FFF0F0F0
+flags 0
+end
+
+entity
+id 98
+name Tires 89
+kind solid
+position -95.273 0.5 -76.584
+rotation 0 0.81911 0 0.57364
+scale 1 1 4
+color FF3232DC
+flags 0
+end
+
+entity
+id 99
+name Tree 1
+kind solid
+model models/environment/tree.glb
+position 82.534 0 110.073
+rotation 0 0.72999 0 -0.68346
+scale 1.938 1.938 1.938
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 100
+name Tree 2
+kind solid
+model models/environment/tree.glb
+position -151.153 0 -5.319
+rotation 0 0.17849 0 -0.98394
+scale 1.719 1.719 1.719
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 101
+name Tree 3
+kind solid
+model models/environment/tree.glb
+position 114.775 0 -90.604
+rotation 0 0.99521 0 0.09776
+scale 1.397 1.397 1.397
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 102
+name Tree 4
+kind solid
+model models/environment/tree.glb
+position 5.847 0 20.894
+rotation 0 0.04117 0 0.99915
+scale 1.373 1.373 1.373
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 103
+name Tree 5
+kind solid
+model models/environment/tree.glb
+position -74.758 0 103.756
+rotation 0 0.67223 0 -0.74034
+scale 1.328 1.328 1.328
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 104
+name Rock 1
+kind solid
+model models/environment/rock.glb
+position 83.13 0 -84.418
+rotation 0 0.93305 0 -0.35975
+scale 1.69 1.69 1.69
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 105
+name Tree 7
+kind solid
+model models/environment/tree.glb
+position -159.459 0 92.88
+rotation 0 0.61129 0 0.7914
+scale 1.372 1.372 1.372
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 106
+name Tree 8
+kind solid
+model models/environment/tree.glb
+position 139.638 0 93.123
+rotation 0 0.78853 0 0.61499
+scale 1.969 1.969 1.969
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 107
+name Tree 9
+kind solid
+model models/environment/tree.glb
+position 4.463 0 46.035
+rotation 0 0.59961 0 0.8003
+scale 1.953 1.953 1.953
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 108
+name Tree 10
+kind solid
+model models/environment/tree.glb
+position 50.646 0 115.909
+rotation 0 0.329 0 -0.94433
+scale 1.439 1.439 1.439
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 109
+name Tree 11
+kind solid
+model models/environment/tree.glb
+position -115.561 0 -102.236
+rotation 0 0.81124 0 0.58472
+scale 1.682 1.682 1.682
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 110
+name Rock 2
+kind solid
+model models/environment/rock.glb
+position -158.968 0 46.06
+rotation 0 0.87284 0 0.488
+scale 1.965 1.965 1.965
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 111
+name Tree 13
+kind solid
+model models/environment/tree.glb
+position 54.924 0 -104.206
+rotation 0 0.0797 0 -0.99682
+scale 1.218 1.218 1.218
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 112
+name Tree 14
+kind solid
+model models/environment/tree.glb
+position 68.687 0 86.461
+rotation 0 0.0567 0 0.99839
+scale 1.83 1.83 1.83
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 113
+name Tree 15
+kind solid
+model models/environment/tree.glb
+position -157.231 0 -106.692
+rotation 0 0.53802 0 0.84293
+scale 1.964 1.964 1.964
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 114
+name Tree 16
+kind solid
+model models/environment/tree.glb
+position -100.061 0 64.888
+rotation 0 0.22064 0 -0.97535
+scale 1.954 1.954 1.954
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 115
+name Tree 17
+kind solid
+model models/environment/tree.glb
+position -54.964 0 -32.14
+rotation 0 0.99705 0 -0.07669
+scale 1.82 1.82 1.82
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 116
+name Rock 3
+kind solid
+model models/environment/rock.glb
+position -127.044 0 63.112
+rotation 0 0.59583 0 -0.80311
+scale 2.79 2.79 2.79
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 117
+name Tree 19
+kind solid
+model models/environment/tree.glb
+position -148.827 0 110.884
+rotation 0 0.28241 0 0.95929
+scale 1.473 1.473 1.473
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 118
+name Tree 20
+kind solid
+model models/environment/tree.glb
+position 26.302 0 104.177
+rotation 0 0.87598 0 0.48234
+scale 1.939 1.939 1.939
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 119
+name Tree 21
+kind solid
+model models/environment/tree.glb
+position 6.269 0 -42.387
+rotation 0 0.83862 0 0.54471
+scale 1.342 1.342 1.342
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 120
+name Tree 22
+kind solid
+model models/environment/tree.glb
+position -136.15 0 -81.974
+rotation 0 0.82915 0 -0.55903
+scale 1.997 1.997 1.997
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 121
+name Tree 23
+kind solid
+model models/environment/tree.glb
+position 140.943 0 11.114
+rotation 0 0.95642 0 0.29199
+scale 1.39 1.39 1.39
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 122
+name Rock 4
+kind solid
+model models/environment/rock.glb
+position -21.022 0 -15.935
+rotation 0 0.17403 0 0.98474
+scale 2.874 2.874 2.874
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 123
+name Tree 25
+kind solid
+model models/environment/tree.glb
+position 95.721 0 -86.402
+rotation 0 0.74742 0 -0.66435
+scale 1.96 1.96 1.96
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 124
+name Tree 26
+kind solid
+model models/environment/tree.glb
+position -114.48 0 86.426
+rotation 0 0.79905 0 0.60127
+scale 1.563 1.563 1.563
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 125
+name Tree 27
+kind solid
+model models/environment/tree.glb
+position 144.786 0 88.245
+rotation 0 0.07685 0 -0.99704
+scale 1.563 1.563 1.563
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 126
+name Tree 28
+kind solid
+model models/environment/tree.glb
+position -11.112 0 58.54
+rotation 0 0.99778 0 0.06655
+scale 1.433 1.433 1.433
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 127
+name Tree 29
+kind solid
+model models/environment/tree.glb
+position -45.015 0 121.19
+rotation 0 0.12742 0 -0.99185
+scale 1.702 1.702 1.702
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 128
+name Rock 5
+kind solid
+model models/environment/rock.glb
+position -7.707 0 -36.088
+rotation 0 0.27625 0 0.96109
+scale 1.908 1.908 1.908
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 129
+name Tree 31
+kind solid
+model models/environment/tree.glb
+position 78.516 0 91.908
+rotation 0 0.90635 0 0.42253
+scale 1.829 1.829 1.829
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 130
+name Tree 32
+kind solid
+model models/environment/tree.glb
+position 76.344 0 50.092
+rotation 0 0.87068 0 -0.49186
+scale 1.808 1.808 1.808
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 131
+name Tree 33
+kind solid
+model models/environment/tree.glb
+position -70.375 0 110.823
+rotation 0 0.89191 0 -0.45221
+scale 1.665 1.665 1.665
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 132
+name Tree 34
+kind solid
+model models/environment/tree.glb
+position -156.468 0 14.372
+rotation 0 0.70836 0 0.70585
+scale 1.737 1.737 1.737
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 133
+name Tree 35
+kind solid
+model models/environment/tree.glb
+position -53.895 0 37.863
+rotation 0 0.73442 0 -0.67869
+scale 1.863 1.863 1.863
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 134
+name Rock 6
+kind solid
+model models/environment/rock.glb
+position -53.236 0 85.977
+rotation 0 0.39867 0 -0.91709
+scale 2.533 2.533 2.533
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 135
+name Tree 37
+kind solid
+model models/environment/tree.glb
+position 137.717 0 113.477
+rotation 0 0.99842 0 -0.05613
+scale 1.623 1.623 1.623
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 136
+name Tree 38
+kind solid
+model models/environment/tree.glb
+position 125.901 0 -2.508
+rotation 0 0.82518 0 -0.56487
+scale 1.776 1.776 1.776
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 137
+name Tree 39
+kind solid
+model models/environment/tree.glb
+position 78.013 0 22.565
+rotation 0 0.86829 0 -0.49606
+scale 1.537 1.537 1.537
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 138
+name Tree 40
+kind solid
+model models/environment/tree.glb
+position -151.575 0 -79.274
+rotation 0 0.98278 0 0.18477
+scale 1.72 1.72 1.72
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 139
+name Tree 41
+kind solid
+model models/environment/tree.glb
+position -93.193 0 48.002
+rotation 0 0.91707 0 -0.39872
+scale 1.233 1.233 1.233
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 140
+name Rock 7
+kind solid
+model models/environment/rock.glb
+position -143.486 0 -85.686
+rotation 0 0.83956 0 0.54326
+scale 1.772 1.772 1.772
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 141
+name Tree 43
+kind solid
+model models/environment/tree.glb
+position -101.025 0 -109.371
+rotation 0 0.99399 0 0.10944
+scale 1.504 1.504 1.504
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 142
+name Tree 44
+kind solid
+model models/environment/tree.glb
+position -87.457 0 100.57
+rotation 0 0.00207 0 1
+scale 1.524 1.524 1.524
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 143
+name Tree 45
+kind solid
+model models/environment/tree.glb
+position -75.049 0 -18.77
+rotation 0 0.35352 0 0.93543
+scale 1.865 1.865 1.865
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 144
+name Tree 46
+kind solid
+model models/environment/tree.glb
+position -45.967 0 -109.273
+rotation 0 0.93737 0 -0.34834
+scale 1.276 1.276 1.276
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 145
+name Tree 47
+kind solid
+model models/environment/tree.glb
+position 17.173 0 113.909
+rotation 0 0.54084 0 -0.84113
+scale 1.535 1.535 1.535
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 146
+name Rock 8
+kind solid
+model models/environment/rock.glb
+position 87.962 0 37.436
+rotation 0 0.91682 0 0.39929
+scale 1.713 1.713 1.713
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 147
+name Tree 49
+kind solid
+model models/environment/tree.glb
+position 21.761 0 18.454
+rotation 0 0.13553 0 -0.99077
+scale 1.974 1.974 1.974
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 148
+name Tree 50
+kind solid
+model models/environment/tree.glb
+position 25.626 0 -33.03
+rotation 0 0.32981 0 -0.94405
+scale 1.201 1.201 1.201
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 149
+name Tree 51
+kind solid
+model models/environment/tree.glb
+position -127.085 0 18.927
+rotation 0 0.9356 0 -0.35305
+scale 1.313 1.313 1.313
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 150
+name Tree 52
+kind solid
+model models/environment/tree.glb
+position 31.984 0 97.69
+rotation 0 0.92467 0 0.38077
+scale 1.545 1.545 1.545
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 151
+name Tree 53
+kind solid
+model models/environment/tree.glb
+position 136.599 0 -26.093
+rotation 0 0.1233 0 -0.99237
+scale 1.931 1.931 1.931
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 152
+name Rock 9
+kind solid
+model models/environment/rock.glb
+position 139.199 0 2.106
+rotation 0 0.96479 0 0.26302
+scale 1.979 1.979 1.979
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 153
+name Tree 55
+kind solid
+model models/environment/tree.glb
+position -122.825 0 32.448
+rotation 0 0.98415 0 0.17736
+scale 1.434 1.434 1.434
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 154
+name Tree 56
+kind solid
+model models/environment/tree.glb
+position 78.42 0 82.087
+rotation 0 0.04145 0 0.99914
+scale 1.626 1.626 1.626
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 155
+name Tree 57
+kind solid
+model models/environment/tree.glb
+position 141.592 0 -47.048
+rotation 0 0.94327 0 -0.33202
+scale 1.58 1.58 1.58
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 156
+name Tree 58
+kind solid
+model models/environment/tree.glb
+position 66.759 0 -89.401
+rotation 0 0.68452 0 -0.729
+scale 1.441 1.441 1.441
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 157
+name Tree 59
+kind solid
+model models/environment/tree.glb
+position -18.377 0 -30.628
+rotation 0 0.71891 0 -0.6951
+scale 1.673 1.673 1.673
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 158
+name Rock 10
+kind solid
+model models/environment/rock.glb
+position -148.889 0 -56.914
+rotation 0 0.99019 0 0.13971
+scale 2.875 2.875 2.875
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 159
+name Tree 61
+kind solid
+model models/environment/tree.glb
+position 110.822 0 14.033
+rotation 0 0.0457 0 0.99896
+scale 1.823 1.823 1.823
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 160
+name Tree 62
+kind solid
+model models/environment/tree.glb
+position -13.027 0 102.635
+rotation 0 0.93575 0 0.35266
+scale 1.513 1.513 1.513
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 161
+name Tree 63
+kind solid
+model models/environment/tree.glb
+position 99.83 0 -70.455
+rotation 0 0.80213 0 0.59715
+scale 1.864 1.864 1.864
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 162
+name Tree 64
+kind solid
+model models/environment/tree.glb
+position -139.853 0 84.379
+rotation 0 0.81947 0 -0.57313
+scale 1.546 1.546 1.546
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 163
+name Tree 65
+kind solid
+model models/environment/tree.glb
+position -72.66 0 70.936
+rotation 0 0.27835 0 -0.96048
+scale 1.314 1.314 1.314
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 164
+name Rock 11
+kind solid
+model models/environment/rock.glb
+position -14.084 0 14.881
+rotation 0 0.99997 0 0.00808
+scale 1.996 1.996 1.996
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 165
+name Tree 67
+kind solid
+model models/environment/tree.glb
+position -113.174 0 23.776
+rotation 0 0.55841 0 -0.82956
+scale 1.255 1.255 1.255
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 166
+name Tree 68
+kind solid
+model models/environment/tree.glb
+position -89.844 0 80.342
+rotation 0 0.60955 0 -0.79275
+scale 1.731 1.731 1.731
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 167
+name Tree 69
+kind solid
+model models/environment/tree.glb
+position -152.206 0 56.869
+rotation 0 0.06847 0 -0.99765
+scale 1.999 1.999 1.999
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 168
+name Tree 70
+kind solid
+model models/environment/tree.glb
+position 36.95 0 112.443
+rotation 0 0.78613 0 -0.61806
+scale 1.308 1.308 1.308
+color FFFFFFFF
+flags 0
+end
+
+entity
+id 169
+name Gate Left
+kind solid
+position -59.394 3 -62.525
+rotation 0 0.73513 0 0.67792
+scale 0.6 6 0.6
+color FF303038
+flags 0
+end
+
+entity
+id 170
+name Gate Right
+kind solid
+position -60.606 3 -77.475
+rotation 0 0.73513 0 0.67792
+scale 0.6 6 0.6
+color FF303038
+flags 0
+end
+
+entity
+id 171
+name Gate Top
+kind decoration
+position -60 6.4 -70
+rotation 0 0.73513 0 0.67792
+scale 15.6 1.4 0.6
+color FF3C50F0
+flags 0
+end
+
+entity
+id 172
+name Stand 1
+kind solid
+position -64.667 0.6 -54.525
+rotation 0 0.73513 0 0.67792
+scale 2.2 1.2 40
+color FFB4A08C
+flags 0
+end
+
+entity
+id 173
+name Stand 2
+kind solid
+position -64.475 1.2 -52.333
+rotation 0 0.73513 0 0.67792
+scale 2.2 2.4 40
+color FFB4A08C
+flags 0
+end
+
+entity
+id 174
+name Stand 3
+kind solid
+position -64.282 1.8 -50.142
+rotation 0 0.73513 0 0.67792
+scale 2.2 3.6 40
+color FFB4A08C
+flags 0
+end
+
+entity
+id 175
+name Results Camera
+kind virtual_camera
+position -42.163 7 -60.559
+rotation 0 0 0 1
+scale 1 1 1
+color FF5ADCFF
+flags 0
+field body Fixed
+field priority 20
+field active false
+field lookAt Gate Top
+field blendSeconds 1.5
+end

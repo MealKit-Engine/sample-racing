@@ -1,0 +1,293 @@
+# MealKit UI (hand-written): racing HUD. View model: HudVm (view/Hud.h). Text: assets/strings.
+@format ui 1
+board hud 1920 1080
+  frame places
+    pos 32 32
+    size 420 hug
+    layout column
+    padding 12 16
+    gap 2
+    fill $panel
+    stroke 1 $panelStroke
+    radius $radius
+    shadow 0 6 24 0 #00000066
+    list rows
+    frame row
+      size fill 38
+      layout row
+      align center
+      gap 12
+      padding 0 10
+      radius 8
+      text number
+        size 26 hug
+        content {place}
+        fontSize 24
+        color $textDim
+      end
+      frame swatch
+        size 14 14
+        radius 7
+        colorField color
+      end
+      text name
+        size fill hug
+        content {name}
+        fontSize 24
+        color $text
+        maxLines 1
+        overflow ellipsis
+      end
+      text you
+        key hud.you
+        fontSize 18
+        color $accent
+        visible you
+      end
+      text note
+        content {note}
+        fontSize 20
+        color $textDim
+      end
+      text pingGood
+        key hud.ping
+        visible pingGood
+        fontSize 18
+        color #7CE38B
+      end
+      text pingBad
+        key hud.ping
+        visible pingBad
+        fontSize 18
+        color #FF8A80
+      end
+    end
+  end
+  frame timePanel
+    pos 780 24
+    size 360 hug
+    constraints center top
+    layout column
+    align center
+    gap 2
+    padding 10 20
+    fill $panel
+    radius $radius
+    text lap
+      key hud.lap
+      fontSize 24
+      color $textDim
+    end
+    text time
+      content {time}
+      fontSize 44
+      color $text
+    end
+    text best
+      key hud.best
+      fontSize 20
+      color $textDim
+      visible best
+    end
+    text record
+      key hud.record
+      fontSize 18
+      color $textDim
+      visible record
+    end
+  end
+  frame placePanel
+    pos 1628 32
+    size 260 hug
+    constraints right top
+    layout column
+    align center
+    padding 6 16 10 16
+    fill $panel
+    radius $radius
+    text place
+      key hud.place
+      fontSize 64
+      color $accent
+    end
+  end
+  frame speedPanel
+    pos 1548 900
+    size 340 hug
+    constraints right bottom
+    layout column
+    align end
+    gap 8
+    padding 12 20 18 20
+    fill $panel
+    radius $radius
+    frame numbers
+      size fill hug
+      layout row
+      align end
+      justify end
+      gap 10
+      text boost
+        size fill hug
+        key hud.boost
+        fontSize 26
+        color $accent
+        visible boost
+      end
+      text speed
+        content {speed}
+        fontSize 72
+        color $text
+      end
+      text unit
+        key hud.speedUnit
+        fontSize 24
+        color $textDim
+      end
+    end
+    frame bar
+      size fill 12
+      fill #FFFFFF22
+      radius 6
+      clip
+      frame fill
+        size fill fill
+        widthRatio speedRatio
+        fill linear 0 0 1 0 #FF8A20 $accent
+        radius 6
+      end
+    end
+  end
+  text waiting
+    pos 560 210
+    size 800 hug
+    constraints center top
+    visible waiting
+    content {waiting}
+    fontSize 30
+    color #FF8A80
+    textAlign center
+  end
+  text countdown
+    pos 760 360
+    size 400 hug
+    constraints center center
+    visible countdown
+    content {countdown}
+    fontSize 180
+    color $accent
+    textAlign center
+  end
+  text go
+    pos 560 400
+    size 800 hug
+    constraints center center
+    visible go
+    key hud.go
+    fontSize 120
+    color $accent
+    textAlign center
+  end
+  text lastLap
+    pos 360 300
+    size 1200 hug
+    constraints center center
+    visible lastLap
+    key hud.lastLap
+    fontSize 72
+    color $accent
+    textAlign center
+  end
+  text backwards
+    pos 360 300
+    size 1200 hug
+    constraints center center
+    visible backwards
+    key hud.backwards
+    fontSize 72
+    color #FF8A80
+    textAlign center
+  end
+  text lost
+    pos 360 300
+    size 1200 hug
+    constraints center center
+    visible lost
+    key hud.lost
+    fontSize 38
+    color #FF8A80
+    textAlign center
+  end
+  text finished
+    pos 360 250
+    size 1200 hug
+    constraints center center
+    visible finished
+    key hud.finished
+    fontSize 96
+    color $accent
+    textAlign center
+  end
+  text finishedPlace
+    pos 360 370
+    size 1200 hug
+    constraints center center
+    visible finished
+    key hud.finishedPlace
+    fontSize 44
+    color $text
+    textAlign center
+  end
+  frame chat
+    pos 32 600
+    size 620 hug
+    constraints left bottom
+    layout column
+    gap 8
+    frame chatLines
+      size fill hug
+      layout column
+      gap 4
+      list chat
+      frame line
+        size hug hug
+        layout row
+        gap 10
+        padding 4 12
+        fill #0A0D14A0
+        radius 8
+        text from
+          content {name}
+          fontSize 22
+          color $accent
+        end
+        text said
+          size hug hug
+          content {text}
+          fontSize 22
+          color $text
+          maxLines 2
+        end
+      end
+    end
+    frame chatBox
+      size fill 52
+      layout row
+      align center
+      padding 0 14
+      fill #0A0D14D0
+      stroke 1 $panelStroke
+      radius 10
+      visible chatOpen
+      text chatInput
+        size fill hug
+        textInput chatDraft chat.send
+        placeholder chat.placeholder
+        maxLength 80
+        fontSize 22
+        color $text
+        maxLines 1
+      end
+    end
+  end
+end

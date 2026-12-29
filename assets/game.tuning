@@ -1,0 +1,5 @@
+# MealKit tuning (Tuning). Edit it in the editor's [Tuning] panel.
+@format tuning 1
+racers 6
+afterWinner 30
+gravity 0 -15 0

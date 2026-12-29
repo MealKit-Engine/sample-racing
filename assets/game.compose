@@ -1,0 +1,34 @@
+# Which source module systems each kind has and the order they step (engine docs/MODULES.md "Composition").
+@format compose 1
+
+kind Match
+  # the race: countdown and time limit in seconds. It ends when every player finished, or afterWinner (game.tuning) after the first car did
+  use matchflow
+    minPlayers 1
+    countdown 3
+    roundLength 600
+    roundEndDelay 5
+    rounds 1
+  # the screens around the match: how long results stay, how long chat lines stay on the HUD
+  use screens
+    resultsSeconds 20
+    chatShowSeconds 8
+  # how far the camera turns and zooms
+  use camrig
+    sensitivity 0.005
+    zoomStep 1
+
+# what happens to a car as events, and an engine power that rows of tables/flow.table can change
+kind Racer
+  use vehicle
+    minJump 0.4
+
+# scene areas that rows can listen to
+kind Zone
+  use objects.trigger
+
+order
+  matchflow
+  objects.trigger
+  vehicle
+  flow

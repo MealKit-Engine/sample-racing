@@ -1,0 +1,10 @@
+# Shortcuts don't count. The recorded player drives straight across the grass inside the first turn: the distance they had when they left the
+# track stays, and after 5 s (game.tuning: lostAfter) the car is put back on the track where it left
+inputs ../replays/shortcut_seed7.rec
+tick 330 racers[5].lost > 0
+tick 330 racers[5].travelled == 90940
+tick 420 racers[5].lost == 150
+tick 420 racers[5].travelled == 90940
+tick 450 racers[5].lost == 0
+tick 450 racers[5].offRoad == false
+tick 450 racers[5].laps == 0
