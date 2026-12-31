@@ -73,6 +73,7 @@ void GameSession::setScene(const scene::Scene& scene, const ViewTuning& look) {
     m_scene = scene::flattened(scene); // parents and children to world coordinates (simulation and drawing only see the flat list)
     m_sceneSource = &scene;
     m_road.build(m_scene, look.road);
+    m_sceneDraw.load(m_scene, &reflect::moduleObjectTypes());
 }
 
 void GameSession::start(game::GameContext& ctx, const scene::Scene& scene, const game::PlayOptions& options) {
@@ -264,8 +265,9 @@ void GameSession::buildFrame(game::GameContext& ctx, f64 now, render::FrameParam
         m_menuTime = now;
         menu.update(in);
         menu.apply(ctx.viewport, look.camera.nearPlane, look.camera.farPlane, frame);
-        applyEnvironment(m_scene, ctx.models, m_lights, m_probes, frame);
-        drawScene(m_scene, ctx.models, frame.cameraPos, now, out);
+        applyEnvironment(m_sceneDraw.undrawn(), ctx.models, m_lights, m_probes, frame);
+        m_sceneDraw.draw(ctx.models, frame, now, out);
+        drawZones(m_sceneDraw.undrawn(), now, ctx.models.boxMesh(), out);
         m_road.draw(ctx.models.boxMesh(), out);
         return;
     }
@@ -294,8 +296,9 @@ void GameSession::buildFrame(game::GameContext& ctx, f64 now, render::FrameParam
                     cutsceneEvents);
     m_camera.apply(ctx.viewport, look.camera, frame);
     for (const std::string& row : cutsceneEvents) ctx.feedback.play(row, frame.cameraPos);
-    applyEnvironment(m_scene, ctx.models, m_lights, m_probes, frame);
-    drawScene(m_scene, ctx.models, frame.cameraPos, m_viewTime, out);
+    applyEnvironment(m_sceneDraw.undrawn(), ctx.models, m_lights, m_probes, frame);
+    m_sceneDraw.draw(ctx.models, frame, m_viewTime, out);
+    drawZones(m_sceneDraw.undrawn(), m_viewTime, ctx.models.boxMesh(), out);
     m_road.draw(ctx.models.boxMesh(), out);
     drawCars(world, previous, current, alpha, look, ctx.models, m_poses, out);
 

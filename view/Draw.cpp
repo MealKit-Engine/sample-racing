@@ -77,31 +77,14 @@ void applyEnvironment(const scene::Scene& scene, asset::ModelCache& models, std:
     frame.probeCount = static_cast<u32>(probes.size());
 }
 
-void drawScene(const scene::Scene& scene, asset::ModelCache& models, const Vec3& eye, f64 viewTime, render::DrawList& out) {
-    const render::MeshId box = models.boxMesh();
-    for (const scene::Entity& e : scene.entities) {
-        if (e.is<Zone>()) { // three stripes on the ground, running forward
-            for (u32 i = 0; i < 3; ++i) {
-                const f32 along = static_cast<f32>(std::fmod(viewTime * 0.8 + i / 3.0, 1.0)) - 0.5f;
-                const Vec3 local{0.0f, 0.06f - e.position.y, along * e.scale.z * 0.8f};
-                out.add(box, {e.position + rotate(e.rotation, local), e.color, e.rotation, {e.scale.x, 0.04f, e.scale.z * 0.16f}, 0});
-            }
-            continue;
+void drawZones(const scene::Scene& areas, f64 viewTime, render::MeshId box, render::DrawList& out) {
+    for (const scene::Entity& e : areas.entities) {
+        if (!e.is<Zone>()) continue;
+        for (u32 i = 0; i < 3; ++i) { // three stripes on the ground, running forward
+            const f32 along = static_cast<f32>(std::fmod(viewTime * 0.8 + i / 3.0, 1.0)) - 0.5f;
+            const Vec3 local{0.0f, 0.06f - e.position.y, along * e.scale.z * 0.8f};
+            out.add(box, {e.position + rotate(e.rotation, local), e.color, e.rotation, {e.scale.x, 0.04f, e.scale.z * 0.16f}, 0});
         }
-        if (!scene::visibleInGame(e, &reflect::moduleObjectTypes())) continue; // areas and markers are invisible in the game
-        if (e.is(scene::kTypeScatter)) { // view-only instances painted in the editor
-            render::addScatter(out, models, e, eye);
-            continue;
-        }
-        if (e.is(scene::kTypeTerrain)) {
-            if (asset::Terrain* terrain = models.terrain(scene::terrainFile(e)))
-                render::addTerrain(out, models, *terrain, e.position, e.scale, e.color, e.flags, eye);
-            continue;
-        }
-        const asset::Model* model = e.model.empty() ? nullptr : models.view(e.model);
-        const render::MeshId mesh = model ? models.pickLod(*model, eye, e.position, e.scale) : box;
-        if (model) render::addModel(out, *model, mesh, {e.position, e.color, e.rotation, e.scale, e.flags}, scene::animField(e), viewTime);
-        else out.add(mesh, {e.position, e.color, e.rotation, e.scale, e.flags});
     }
 }
 

@@ -14,6 +14,7 @@
 #include "mealkit/game/SimulationGame.h"
 #include "mealkit/render/DrawList.h"
 #include "mealkit/render/Renderer.h"
+#include "mealkit/render/SceneDraw.h"
 #include "mealkit/scene/Scene.h"
 #include "mealkit/session/Session.h"
 #if MEALKIT_HAS_AUDIO // the audio engine module is optional (tools/module.ps1 remove audio)
@@ -58,6 +59,7 @@ private:
     screens::Flow m_flow;                                 // screen flow (menu, lobby, pause, results)
     mealkit::scene::Scene m_scene;                        // the flattened match scene (also drawn behind menus)
     const mealkit::scene::Scene* m_sceneSource = nullptr; // the source m_scene was made from
+    mealkit::render::SceneDraw m_sceneDraw;               // draws m_scene
     Road m_road;                                          // of m_scene
     mealkit::game::PlayOptions m_options;
     GameCamera m_camera;     // the chase camera and the scene's virtual cameras
