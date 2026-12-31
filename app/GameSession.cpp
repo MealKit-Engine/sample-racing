@@ -158,6 +158,8 @@ void GameSession::onTick(game::GameContext& ctx, const World& world) {
         if (e.kind == EventKind::Finish && e.value == 1.0f) ++m_save.wins;
         if (e.kind == EventKind::Lap || e.kind == EventKind::Finish) game::writeSave(m_save, ctx.userFolder, "progress", kSaveVersion);
     }
+    // Cutscenes flow rows ask for (camrig.cutscene in game.compose)
+    m_camera.cue.update(world.state.parts, m_camera.brain, m_camera.cutscenes);
     const MatchPhase phase = matchFlow(world.state).phase;
     if (phase == m_lastPhase) return;
     m_lastPhase = phase;
@@ -231,7 +233,8 @@ void GameSession::update(game::GameContext& ctx, f64 dt) {
     // Every confirmed tick: build and send local input, and turn tick events into sounds and effects
     auto sample = [&](u32 tick) {
         if (m_options.bot) return Headless::botInput(tick, session.localPlayer());
-        const GameInput input = m_flow.blocksInput() ? GameInput{} : m_input.sample(ctx.actions);
+        // a cutscene blocks only input, never the simulation
+        const GameInput input = m_flow.blocksInput() || m_camera.brain.blocksInput() ? GameInput{} : m_input.sample(ctx.actions);
         m_input.clearLatches();
         session::PlayerInput pi;
         std::memcpy(pi.bytes, &input, sizeof(input));
@@ -286,8 +289,11 @@ void GameSession::buildFrame(game::GameContext& ctx, f64 now, render::FrameParam
         m_camera.follow(mine->rotation, dt, look.camera.turn);
         wide += look.camera.speedFov * vehicle::speedRatio(mine->drive, driveOf(world, *mine));
     }
-    m_camera.update(world, mine, mine ? &target : nullptr, dt, wide, ctx.feedback.cameraShake(mine ? target : m_camera.brain.pose().position));
+    std::vector<std::string> cutsceneEvents;
+    m_camera.update(world, mine, mine ? &target : nullptr, dt, wide, ctx.feedback.cameraShake(mine ? target : m_camera.brain.pose().position),
+                    cutsceneEvents);
     m_camera.apply(ctx.viewport, look.camera, frame);
+    for (const std::string& row : cutsceneEvents) ctx.feedback.play(row, frame.cameraPos);
     applyEnvironment(m_scene, ctx.models, m_lights, m_probes, frame);
     drawScene(m_scene, ctx.models, frame.cameraPos, m_viewTime, out);
     m_road.draw(ctx.models.boxMesh(), out);
