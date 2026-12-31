@@ -34,9 +34,8 @@ struct CarPoses {
 // Scene environment, point lights and reflection probes -> view (frame points at the lists: they must live for the frame)
 void applyEnvironment(const mealkit::scene::Scene& scene, mealkit::asset::ModelCache& models, std::vector<mealkit::render::PointLight>& lights,
                       std::vector<mealkit::render::ReflectionProbe>& probes, mealkit::render::FrameParams& frame);
-// Static scene objects (areas and markers aren't drawn; a Zone is drawn as a pad on the road)
-void drawScene(const mealkit::scene::Scene& scene, mealkit::asset::ModelCache& models, const Vec3& eye, mealkit::f64 viewTime,
-               mealkit::render::DrawList& out);
+// The Zones among the scene's areas (render::SceneDraw::undrawn), as pads on the road
+void drawZones(const mealkit::scene::Scene& areas, mealkit::f64 viewTime, mealkit::render::MeshId box, mealkit::render::DrawList& out);
 // Cars and wheels interpolated by alpha between the previous and current tick, in the driver's color
 void drawCars(const World& world, const WorldState& previous, const WorldState& current, f32 alpha, const ViewTuning& look,
               mealkit::asset::ModelCache& models, CarPoses& poses, mealkit::render::DrawList& out);
