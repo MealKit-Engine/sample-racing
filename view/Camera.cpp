@@ -10,6 +10,7 @@ namespace racing {
 void GameCamera::load(const scene::Scene& flat, const CameraTuning& t) {
     brain.load(flat);
     brain.setFallback(t.fallback);
+    cutscenes.load();
     m_behind = false;
     m_swing = 0.0f;
 }
@@ -29,7 +30,9 @@ void GameCamera::follow(Quat car, f32 dt, f32 perSecond) {
 
 void GameCamera::release(Window& window) { orbit.release(window); }
 
-void GameCamera::update(const World& world, const Racer* me, const Vec3* target, f32 dt, f32 fov, Vec3 shake) {
+void GameCamera::update(const World& world, const Racer* me, const Vec3* target, f32 dt, f32 fov, Vec3 shake,
+                        std::vector<std::string>& events) {
+    cutscenes.poll(dt);
     camera::BrainInput in = orbit.take(dt, target, fov); // the turn and zoom gathered since last frame
     if (m_swing != 0.0f) m_behind = true;
     in.look.x += m_swing;
@@ -42,7 +45,7 @@ void GameCamera::update(const World& world, const Racer* me, const Vec3* target,
         fraction = hit.fraction;
         return true;
     };
-    brain.update(in, nullptr);
+    brain.update(in, &events);
 }
 
 } // namespace racing
