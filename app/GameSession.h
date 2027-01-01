@@ -2,6 +2,7 @@
 
 #include "app/ProjectSettings.h"
 #include "app/SaveData.h"
+#include "dialogue/view/DialogueBox.h" // source module modules/dialogue
 #include "screens/app/ScreensSystem.h" // source module modules/screens
 #include "sim/World.h"
 #include "view/Camera.h"
@@ -57,6 +58,7 @@ private:
     void setScene(const mealkit::scene::Scene& scene, const ViewTuning& look);
 
     screens::Flow m_flow;                                 // screen flow (menu, lobby, pause, results)
+    dialogue::Box m_dialogue;                             // conversations, when assets/game.compose uses them (`use dialogue`)
     mealkit::scene::Scene m_scene;                        // the flattened match scene (also drawn behind menus)
     const mealkit::scene::Scene* m_sceneSource = nullptr; // the source m_scene was made from
     mealkit::render::SceneDraw m_sceneDraw;               // draws m_scene
