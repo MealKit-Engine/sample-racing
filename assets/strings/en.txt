@@ -123,3 +123,9 @@ hud.finished = Finished!
 hud.finishedPlace = Place {place} of {racers}
 sub.start = [starting bell]
 results.place = #{score}
+
+# On-screen controls (assets/ui/touch.ui)
+touch.gas = Gas
+touch.brake = Brake
+touch.handbrake = Drift
+touch.reset = Reset
