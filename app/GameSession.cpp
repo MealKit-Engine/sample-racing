@@ -13,6 +13,7 @@
 #include "mealkit/loc/Strings.h"
 #include "mealkit/platform/Window.h"
 #include "mealkit/settings/Settings.h"
+#include "mealkit/sim/Commands.h"
 #include "mealkit/ui/Ui.h"
 
 #if MEALKIT_DEBUG_UI
@@ -115,6 +116,7 @@ void GameSession::stop(game::GameContext& ctx) {
     if (m_hud) ctx.ui.close(m_hud);
     if (m_nameTag) ctx.ui.close(m_nameTag);
     m_hud = m_nameTag = 0;
+    m_dialogue.stop(ctx.ui);
     m_flow.stop(ctx);
     game::writeSave(m_save, ctx.userFolder, "progress", kSaveVersion);
 }
@@ -251,6 +253,12 @@ void GameSession::update(game::GameContext& ctx, f64 dt) {
     engineSounds(ctx, !m_flow.pausesSimulation());
 #endif
     updateHud(ctx);
+    // The conversation box: a press goes out as a confirmed command, so everyone sees the same conversation
+    const World& world = sim().world();
+    if (const auto press = m_dialogue.update(ctx.ui, ctx.strings, world.systems, world.state.parts, dt)) sim::sendCommand(session, *press);
+#if MEALKIT_HAS_AUDIO
+    m_dialogue.speak(ctx.audio, world.systems, world.state.parts, m_viewTime); // <<voice>> lines
+#endif
 }
 
 void GameSession::buildFrame(game::GameContext& ctx, f64 now, render::FrameParams& frame, render::DrawList& out) {
