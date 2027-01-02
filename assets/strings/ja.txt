@@ -133,3 +133,5 @@ touch.gas = アクセル
 touch.brake = ブレーキ
 touch.handbrake = ドリフト
 touch.reset = リセット
+# The score of a race is the place, not the falls the screens module names
+results.score = {score}位

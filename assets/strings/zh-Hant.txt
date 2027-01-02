@@ -133,3 +133,5 @@ touch.gas = 油門
 touch.brake = 煞車
 touch.handbrake = 甩尾
 touch.reset = 重設
+# The score of a race is the place, not the falls the screens module names
+results.score = 第{score}名

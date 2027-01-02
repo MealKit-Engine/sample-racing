@@ -136,3 +136,5 @@ touch.gas = Gas
 touch.brake = Brake
 touch.handbrake = Drift
 touch.reset = Reset
+# The score of a race is the place, not the falls the screens module names
+results.score = place {score}
