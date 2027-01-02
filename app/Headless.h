@@ -1,6 +1,7 @@
 #pragma once
 
 #include "app/ProjectSettings.h"
+#include "sim/Loadout.h"
 #include "sim/World.h"
 
 #include "mealkit/game/Headless.h"
@@ -14,6 +15,7 @@ struct Headless {
     using World = racing::World;
     using TuningType = Tuning;
     using ProjectSettingsType = ProjectSettings;
+    using LoadoutType = Loadout; // balance runs list each player's choice and its win rate
 
     // Match start: the vehicles from the loadouts, the track from the scene
     static void startWorld(World& world, const mealkit::game::MatchInfo& match, const Tuning& tuning, const mealkit::scene::Scene& flatScene,
