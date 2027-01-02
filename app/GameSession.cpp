@@ -185,10 +185,13 @@ void GameSession::updateHud(game::GameContext& ctx) {
     const bool showNet = ctx.settings.values().gameplay.showNetwork && !session.isOffline();
     m_hudVm.waiting.clear();
     if (!showNet) return;
+    u32 hostPlayer = 0; // not always the first: another player takes over when the host leaves
+    for (const session::LobbyMember& member : session.lobbyMembers())
+        if (member.host) hostPlayer = member.player;
     u32 row = 0;
     for (; row < m_hudVm.rowsCount; ++row)
-        for (u32 i = 1; i < world.state.playerCount; ++i) {
-            const Racer* r = playerRacer(world.state, i);
+        for (u32 i = 0; i < world.state.playerCount; ++i) {
+            const Racer* r = i == hostPlayer ? nullptr : playerRacer(world.state, i);
             if (!r || r->place != m_hudVm.rows[row].place) continue;
             m_hudVm.rows[row].ping = session.pingMs(i);
             m_hudVm.rows[row].pingBad = m_hudVm.rows[row].ping >= look.badPingMs;
