@@ -16,7 +16,7 @@ hud.players = 플레이어
 hud.you = 나
 hud.youTag = 나
 
-hud.settings = 설정 (F10)
+hud.settings = 설정 (<action:menu.settings>)
 settings.title = 설정
 settings.tab.display = 화면
 settings.tab.audio = 소리

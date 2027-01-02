@@ -15,7 +15,7 @@ hud.players = Jugadores
 hud.you = tú
 hud.youTag = tú
 
-hud.settings = Ajustes (F10)
+hud.settings = Ajustes (<action:menu.settings>)
 settings.title = Ajustes
 settings.tab.display = Pantalla
 settings.tab.audio = Audio
