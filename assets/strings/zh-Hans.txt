@@ -15,7 +15,7 @@ hud.players = 玩家
 hud.you = 你
 hud.youTag = 你
 
-hud.settings = 设置 (F10)
+hud.settings = 设置 (<action:menu.settings>)
 settings.title = 设置
 settings.tab.display = 显示
 settings.tab.audio = 音频
