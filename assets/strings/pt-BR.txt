@@ -133,3 +133,5 @@ touch.gas = Acelerar
 touch.brake = Frear
 touch.handbrake = Drift
 touch.reset = Resetar
+# The score of a race is the place, not the falls the screens module names
+results.score = {score}º lugar

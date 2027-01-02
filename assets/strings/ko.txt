@@ -136,3 +136,5 @@ touch.gas = 가속
 touch.brake = 감속
 touch.handbrake = 드리프트
 touch.reset = 복귀
+# The score of a race is the place, not the falls the screens module names
+results.score = {score}위
